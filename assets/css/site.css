@@ -470,6 +470,11 @@ ul[class], ol[class] { list-style: none; padding: 0; }
 
 /* Lightbox */
 .lightbox {
+  position: fixed;
+  inset: 0;
+  margin: auto; /* the global reset removes the browser's centring */
+  width: fit-content;
+  height: fit-content;
   max-width: min(1100px, 94vw);
   max-height: 92vh;
   padding: 0;

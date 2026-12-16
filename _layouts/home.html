@@ -29,8 +29,14 @@ layout: default
     <p class="highlights-label">Highlights</p>
     <ul class="highlights-list">
       {%- for h in p.highlights -%}
+        {%- assign target = "#" -%}
+        {%- if h.url -%}{%- assign target = h.url | relative_url -%}{%- endif -%}
+        {%- if h.doc -%}
+          {%- assign d = site.documents | where: "relative_path", h.doc | first -%}
+          {%- if d -%}{%- assign target = d.url | relative_url -%}{%- endif -%}
+        {%- endif -%}
         <li class="highlight">
-          <a class="card-link" href="{{ h.url | relative_url }}">
+          <a class="card-link" href="{{ target }}">
             <span class="highlight-value">{{ h.value }}</span>
             <span class="highlight-label">{{ h.label }}</span>
           </a>

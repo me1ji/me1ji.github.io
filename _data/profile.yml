@@ -74,14 +74,16 @@ start:
     text: "Interested in working together? Let's grab a digital coffee and discuss."
 
 # Highlights strip on the homepage: your best results at a glance.
-#   value: the big text  ·  label: what it is  ·  detail: small line  ·  url: where it links
+#   value: the big text  ·  label: what it is  ·  detail: small line
+#   doc:   the file it links to, e.g. "_certificates/2026-07-31-ISC2CC.md" (Jekyll works out the page address)
+#   url:   use instead of doc for any other link
 highlights:
-  - { value: "3rd",    label: "Hack4Gov 5 · NCR Qualifiers",     detail: "Tied · up from 19th in 2025",    url: "/certificates/2026-12-14-H4G5-NCR-Qualifiers/" }
-  - { value: "CC",     label: "ISC2 Certified in Cybersecurity", detail: "ISC2 · Jul 2026",               url: "/certificates/2026-07-31-ISC2CC/" }
-  - { value: "SEC1",   label: "TryHackMe Cyber Security 101",    detail: "TryHackMe · Oct 2026",          url: "/certificates/2026-10-26-THM-SEC1/" }
-  - { value: "#44",    label: "Raijin CTF 2026",                 detail: "Neutron · 34 solves",           url: "/certificates/2026-12-13-Raijin-CTF/" }
-  - { value: "#331",   label: "Holmes CTF 2026",                 detail: "HTB · of 5,637 teams",          url: "/certificates/2026-09-21-HTB-Holmes/" }
-  - { value: "#220",   label: "HTB University CTF 2025",         detail: "HTB · of 1,014 teams",          url: "/certificates/2025-12-21-HTB-TinselTrouble/" }
+  - { value: "3rd",    label: "Hack4Gov 5 · NCR Qualifiers",     detail: "Tied · up from 19th in 2025",    doc: "_certificates/2026-12-14-H4G5-NCR-Qualifiers.md" }
+  - { value: "CC",     label: "ISC2 Certified in Cybersecurity", detail: "ISC2 · Jul 2026",               doc: "_certificates/2026-07-31-ISC2CC.md" }
+  - { value: "SEC1",   label: "TryHackMe Cyber Security 101",    detail: "TryHackMe · Oct 2026",          doc: "_certificates/2026-10-26-THM-SEC1.md" }
+  - { value: "#44",    label: "Raijin CTF 2026",                 detail: "Neutron · 34 solves",           doc: "_certificates/2026-12-13-Raijin-CTF.md" }
+  - { value: "#331",   label: "Holmes CTF 2026",                 detail: "HTB · of 5,637 teams",          doc: "_certificates/2026-09-21-HTB-Holmes.md" }
+  - { value: "#220",   label: "HTB University CTF 2025",         detail: "HTB · of 1,014 teams",          doc: "_certificates/2025-12-21-HTB-TinselTrouble.md" }
 
 # Platform profiles shown on the homepage.
 #   badge_script: an embed script the platform gives you (e.g. TryHackMe's badge)
