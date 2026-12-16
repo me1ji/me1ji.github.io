@@ -1,0 +1,43 @@
+---
+layout: default
+---
+{%- comment -%} Contact page. Links and status come from _data/profile.yml. {%- endcomment -%}
+{%- assign p = site.data.profile -%}
+
+<section class="page-hero container">
+  <p class="eyebrow">{{ page.page_tag }}</p>
+  <h1 class="page-title">Let's connect</h1>
+  <p class="page-intro">Collabs, CTF teams, internships or just a chat — my inbox is open.</p>
+</section>
+
+<section class="container contact">
+  <div class="terminal">
+    <div class="terminal-bar">
+      <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="terminal-name">status.sh</span>
+    </div>
+    <div class="terminal-body">
+      <p class="terminal-cmd"><span class="prompt">$</span> cat ./availability</p>
+      <dl class="kv">
+        <div><dt>subject</dt><dd>{{ p.name }}</dd></div>
+        <div><dt>alias</dt><dd>{{ p.alias }}</dd></div>
+        <div><dt>team</dt><dd>{{ p.team }}{% if p.role %} · {{ p.role }}{% endif %}</dd></div>
+        <div><dt>status</dt><dd class="ok">{{ p.contact_status }}</dd></div>
+      </dl>
+      {%- if p.availability -%}<p class="terminal-note"># {{ p.availability }}</p>{%- endif -%}
+      <span class="cursor" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <ul class="contact-list">
+    {%- for link in p.links -%}
+      <li>
+        <a class="contact-row" href="{{ link.url }}"{% unless link.url contains "mailto:" %} target="_blank" rel="noopener"{% endunless %}>
+          <span class="contact-label">{{ link.label }}</span>
+          <span class="contact-value">{{ link.value }}</span>
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>

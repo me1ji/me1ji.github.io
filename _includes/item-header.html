@@ -1,0 +1,19 @@
+{%- comment -%} Shared header for every case/detail page. {%- endcomment -%}
+{%- assign cfg = site.data.collections[page.collection] -%}
+<header class="item-header container">
+  <a class="back-link" href="{{ '/' | append: page.collection | append: '/' | relative_url }}">← All {{ cfg.title | default: page.collection | downcase }}</a>
+  <p class="eyebrow">{{ page.caseId }}</p>
+  <h1 class="item-title">{{ page.title }}</h1>
+  {%- if page.summary -%}<p class="item-lead">{{ page.summary }}</p>{%- endif -%}
+  {%- if page.meta or page.tools -%}
+    <div class="item-meta">
+      {%- if page.meta -%}<span>{{ page.meta }}</span>{%- endif -%}
+      {%- if page.tools -%}
+        <ul class="chips">{%- for tool in page.tools -%}<li>{{ tool }}</li>{%- endfor -%}</ul>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  {%- if page.medium -%}
+    <p class="item-actions"><a class="btn btn-ghost" href="{{ page.medium }}" target="_blank" rel="noopener">Read on Medium ↗</a></p>
+  {%- endif -%}
+</header>

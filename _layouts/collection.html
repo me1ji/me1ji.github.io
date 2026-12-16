@@ -1,0 +1,60 @@
+---
+layout: default
+---
+{%- comment -%}
+  Listing page for a collection. Set `collection_name` in the page's
+  front matter. Titles, intros and filter tabs live in _data/collections.yml.
+{%- endcomment -%}
+{%- assign name = page.collection_name -%}
+{%- assign cfg = site.data.collections[name] -%}
+{%- assign items = site[name] | sort: "date" | reverse -%}
+
+<section class="page-hero container">
+  <p class="eyebrow">{{ cfg.eyebrow | default: page.page_tag }}</p>
+  <h1 class="page-title">{{ cfg.title | default: page.title }}</h1>
+  {%- if cfg.intro -%}<p class="page-intro">{{ cfg.intro }}</p>{%- endif -%}
+</section>
+
+<section class="container listing" data-filter-scope>
+  {%- if cfg.filters -%}
+    <div class="filters" role="tablist" aria-label="Filter {{ cfg.title | downcase }}">
+      <button class="filter is-active" type="button" role="tab" aria-selected="true" data-filter="all">
+        All <span class="filter-count">{{ items.size }}</span>
+      </button>
+      {%- for f in cfg.filters -%}
+        {%- assign count = 0 -%}
+        {%- for item in items -%}
+          {%- if name == "certificates" -%}
+            {%- assign k = item.caseId | split: "-" | first | downcase -%}
+          {%- else -%}
+            {%- assign k = item.type | default: "writeup" -%}
+          {%- endif -%}
+          {%- if k == f.key -%}{%- assign count = count | plus: 1 -%}{%- endif -%}
+        {%- endfor -%}
+        <button class="filter" type="button" role="tab" aria-selected="false" data-filter="{{ f.key }}">
+          {{ f.label }} <span class="filter-count">{{ count }}</span>
+        </button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- if items.size == 0 -%}
+    <p class="empty">Nothing here yet — check back soon.</p>
+  {%- else -%}
+    <div class="grid {% if name == 'certificates' %}grid-certs{% endif %}">
+      {%- for item in items -%}
+        {%- if name == "certificates" -%}
+          {%- assign key = item.caseId | split: "-" | first | downcase -%}
+          {%- assign label = key -%}
+          {%- for f in cfg.filters -%}{%- if f.key == key -%}{%- assign label = f.label -%}{%- endif -%}{%- endfor -%}
+          {% include card-certificate.html item=item filter_key=key filter_label=label %}
+        {%- else -%}
+          {%- assign key = item.type | default: "writeup" -%}
+          {% include card.html item=item filter_key=key %}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{%- if name == "certificates" -%}{% include lightbox.html %}{%- endif -%}

@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{% include item-header.html %}
+
+<div class="container item-layout item-layout--narrow">
+  <article class="prose">
+    {{ content }}
+  </article>
+  {%- if page.flag_target -%}{% include flag-checker.html %}{%- endif -%}
+</div>

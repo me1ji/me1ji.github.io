@@ -1,0 +1,29 @@
+{%- comment -%}
+  Certificate card with image preview.
+  Usage: {% include card-certificate.html item=doc filter_key="ctf" %}
+  Reads: caseId, title, meta, summary, certImg, tools
+{%- endcomment -%}
+{%- assign item = include.item -%}
+<article class="card cert-card" data-filter-key="{{ include.filter_key }}">
+  {%- if item.certImg -%}
+    <button class="cert-thumb" type="button"
+            data-lightbox="{{ item.certImg | relative_url }}"
+            data-lightbox-title="{{ item.title | escape }}"
+            aria-label="View certificate: {{ item.title | escape }}">
+      <img src="{{ item.certImg | relative_url }}" alt="" loading="lazy" decoding="async" />
+      <span class="cert-zoom" aria-hidden="true">View ↗</span>
+    </button>
+  {%- endif -%}
+  <div class="cert-body">
+    <div class="card-top">
+      <span class="card-id">{{ item.caseId }}</span>
+      <span class="badge">{{ include.filter_label | default: include.filter_key }}</span>
+    </div>
+    <h3 class="card-title">{{ item.title }}</h3>
+    {%- if item.meta -%}<p class="card-meta">{{ item.meta }}</p>{%- endif -%}
+    {%- if item.summary -%}<p class="card-text">{{ item.summary }}</p>{%- endif -%}
+    {%- if item.tools -%}
+      <ul class="chips">{%- for tool in item.tools -%}<li>{{ tool }}</li>{%- endfor -%}</ul>
+    {%- endif -%}
+  </div>
+</article>

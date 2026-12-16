@@ -1,0 +1,35 @@
+---
+layout: default
+---
+{% include item-header.html %}
+
+{%- assign has_body = content | strip_html | strip | size -%}
+
+<div class="container item-layout{% if has_body < 400 %} item-layout--narrow{% endif %}">
+  {%- if has_body >= 400 -%}
+    <aside class="toc" aria-label="On this page" data-toc hidden>
+      <p class="toc-label">On this page</p>
+      <ol class="toc-list" data-toc-list></ol>
+    </aside>
+  {%- endif -%}
+
+  <article class="prose" data-prose>
+    {%- if page.certImg -%}
+      <figure class="cert-figure">
+        <button class="cert-thumb cert-thumb--lg" type="button"
+                data-lightbox="{{ page.certImg | relative_url }}"
+                data-lightbox-title="{{ page.title | escape }}">
+          <img src="{{ page.certImg | relative_url }}" alt="Certificate: {{ page.title | escape }}" />
+        </button>
+      </figure>
+    {%- endif -%}
+
+    {{ content }}
+
+    {%- if page.link -%}
+      <p><a class="btn btn-primary" href="{{ page.link }}" target="_blank" rel="noopener">{{ page.linkText | default: "Read the full post" }} ↗</a></p>
+    {%- endif -%}
+  </article>
+</div>
+
+{%- if page.certImg -%}{% include lightbox.html %}{%- endif -%}

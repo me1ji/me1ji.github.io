@@ -1,0 +1,37 @@
+# ─────────────────────────────────────────────────────────────
+#  Listing-page settings for each collection.
+#  "filters" adds tabs above the cards. Each filter matches a
+#  card's key:
+#    - certificates → the part of caseId before the first "-"
+#                     (CTF-xxxx-01 → ctf, LP-… → lp, …)
+#    - writeups     → the item's `type:` (writeup / walkthrough / note)
+# ─────────────────────────────────────────────────────────────
+
+projects:
+  title: "Projects"
+  eyebrow: "01 · Builds & Engagements"
+  intro: "Labs, assessments and builds — learning by breaking and making things."
+
+challenges:
+  title: "Challenges"
+  eyebrow: "02 · Self-Authored"
+  intro: "Byte-sized CTF challenges I wrote. Pick one, find the flag, submit it."
+
+writeups:
+  title: "Writeups"
+  eyebrow: "03 · Notes & Write-ups"
+  intro: "CTF and lab writeups, room walkthroughs, exam notes and reflections — most of them published on Medium."
+  filters:
+    - { label: "Writeups",     key: "writeup" }
+    - { label: "Walkthroughs", key: "walkthrough" }
+    - { label: "Notes",        key: "note" }
+
+certificates:
+  title: "Certificates"
+  eyebrow: "04 · Credentials"
+  intro: "Certifications, CTF placements, learning paths and seminars."
+  filters:
+    - { label: "CTF",           key: "ctf" }
+    - { label: "Learning Path", key: "lp" }
+    - { label: "Seminar",       key: "sm" }
+    - { label: "Exams",         key: "exm" }

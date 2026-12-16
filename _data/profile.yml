@@ -1,0 +1,104 @@
+# ─────────────────────────────────────────────────────────────
+#  Site profile — edit this file to change the homepage,
+#  contact page, navigation and footer. No HTML needed.
+# ─────────────────────────────────────────────────────────────
+
+name: "Mark James D. Gonzales"
+alias: "Meiji"
+handle: "meiji"          # shown in the top-left logo
+team: "Neutron"
+role: "Team Leader"     # your role in the team
+focus: "Defensive Security / OSINT"
+school: "New Era University"
+
+# Animated background (glow, cursor-lit grid, grain). Set to false to turn off.
+background_effects: true
+
+# Home page status pill + profile card
+status: "Active — Competing"
+# Contact page status
+contact_status: "Open to opportunities"
+# One clear line for recruiters: what you want, and when/where you can work
+availability: "Open to SOC / Blue Team internship opportunities"
+
+# Big hero line on the homepage
+headline: "Hi, I'm Meiji."
+tagline: "IT student specializing in cybersecurity, focused on Blue Teaming, digital forensics and OSINT."
+
+# About section — one entry per paragraph
+about:
+  - "Hello! I'm Mark James, but you can call me Meiji. I am an aspiring Information Technology student at New Era University, specializing in cybersecurity with a focus on Blue Teaming."
+  - "My journey into cybersecurity began late last year when I was chosen to compete in Hack4Gov (H4G). Although our team did not win or place highly, the experience became a major catalyst for me. I quickly fell in love with the field."
+  - "A year later I came back to Hack4Gov as team leader of Neutron. We went from 19th to a tie for 3rd place in the 2026 NCR qualifiers, and I placed 5th individually. We also compete in events like Hack The Box's Holmes CTF and Raijin CTF, where we placed #44."
+  - "Outside of tech, I enjoy reading manga and books, as well as _p2Tr4ve1 building model kits."
+
+tags:
+  - Blue Team
+  - Digital Forensics
+  - OSINT
+
+# Top navigation (url is relative to the site root)
+nav:
+  - { title: "Home",         url: "/" }
+  - { title: "Projects",     url: "/projects/" }
+  - { title: "Challenges",   url: "/challenges/" }
+  - { title: "Writeups",     url: "/writeups/" }
+  - { title: "Certificates", url: "/certificates/" }
+  - { title: "Contact",      url: "/contact/" }
+
+# "Where to start" cards on the homepage
+start:
+  - title: "Projects"
+    label: "Builds & Engagements"
+    url: "/projects/"
+    collection: projects
+    text: "Learning and exploring new things through hands-on projects."
+  - title: "Challenges"
+    label: "Self-Authored"
+    url: "/challenges/"
+    collection: challenges
+    text: "Byte-sized challenges I've built to have fun and apply security concepts I have learned."
+  - title: "Writeups"
+    label: "Notes & Write-ups"
+    url: "/writeups/"
+    collection: writeups
+    text: "Notes and write-ups from my reviewers, reflections, competitions, and other random stuff."
+  - title: "Certificates"
+    label: "Credentials"
+    url: "/certificates/"
+    collection: certificates
+    text: "A collection of certifications and achievements that shows my continuous growth."
+  - title: "Contact"
+    label: "Let's Collab"
+    url: "/contact/"
+    text: "Interested in working together? Let's grab a digital coffee and discuss."
+
+# Highlights strip on the homepage: your best results at a glance.
+#   value: the big text  ·  label: what it is  ·  detail: small line  ·  url: where it links
+highlights:
+  - { value: "3rd",    label: "Hack4Gov 5 · NCR Qualifiers",     detail: "Tied · up from 19th in 2025",    url: "/certificates/2026-12-14-H4G5-NCR-Qualifiers/" }
+  - { value: "CC",     label: "ISC2 Certified in Cybersecurity", detail: "ISC2 · Jul 2026",               url: "/certificates/2026-07-31-ISC2CC/" }
+  - { value: "SEC1",   label: "TryHackMe Cyber Security 101",    detail: "TryHackMe · Oct 2026",          url: "/certificates/2026-10-26-THM-SEC1/" }
+  - { value: "#44",    label: "Raijin CTF 2026",                 detail: "Neutron · 34 solves",           url: "/certificates/2026-12-13-Raijin-CTF/" }
+  - { value: "#331",   label: "Holmes CTF 2026",                 detail: "HTB · of 5,637 teams",          url: "/certificates/2026-09-21-HTB-Holmes/" }
+  - { value: "#220",   label: "HTB University CTF 2025",         detail: "HTB · of 1,014 teams",          url: "/certificates/2025-12-21-HTB-TinselTrouble/" }
+
+# Platform profiles shown on the homepage.
+#   badge_script: an embed script the platform gives you (e.g. TryHackMe's badge)
+#   url:          profile link for platforms without a badge
+platforms:
+  - name: "TryHackMe"
+    badge_script: "https://tryhackme.com/badge/t/403ea85946ac6f9d33d70ababec26ce1face4c4fc8185b3e85df5a504bbba841e95c5ad3004cd772d6adcab1b556d9a7?theme=dark"
+    text: "Rooms, learning paths and SOC simulations. The badge updates live with my rank and streak."
+  - name: "Hack The Box"
+    url: "https://profile.hackthebox.com/profile/019c3570-a393-718b-bc77-7c6c2378235b"
+    text: "CTF events with team Neutron, plus machines and challenges."
+
+# Contact links (contact page + footer). Add `footer: false` to keep a link off the footer.
+links:
+  - { label: "Email",    value: "markjamesgonzales99@gmail.com", url: "mailto:markjamesgonzales99@gmail.com" }
+  - { label: "LinkedIn", value: "Mark James Gonzales",           url: "https://www.linkedin.com/in/mark-james-gonzales-77bb4028b/" }
+  - { label: "GitHub",   value: "me1ji",                          url: "https://github.com/me1ji" }
+  - { label: "Hack The Box", value: "Mark James Gonzales",       url: "https://profile.hackthebox.com/profile/019c3570-a393-718b-bc77-7c6c2378235b", footer: false }
+  - { label: "Medium",   value: "@markjamesgonzales99",           url: "https://medium.com/@markjamesgonzales99", footer: false }
+  - { label: "Discord",  value: "me1ji",                          url: "https://discord.gg/kfjBwxfzk" }

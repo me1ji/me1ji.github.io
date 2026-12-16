@@ -1,0 +1,19 @@
+{%- comment -%}
+  Flag checker. Put the SHA-256 hex of the correct flag in the
+  challenge's front matter as `flag_target`. The flag itself never
+  appears in the page.
+{%- endcomment -%}
+{%- if page.flag_target -%}
+<section class="flag-panel" aria-labelledby="flag-heading">
+  <div class="flag-head">
+    <h2 id="flag-heading">Submit flag</h2>
+    <span class="flag-hint">Checked locally · SHA-256</span>
+  </div>
+  <form class="flag-form" data-flag-form data-flag-target="{{ page.flag_target }}" autocomplete="off">
+    <label class="sr-only" for="flag-input">Flag</label>
+    <input id="flag-input" name="flag" type="text" placeholder="PwnStar{...}" spellcheck="false" autocapitalize="off" required />
+    <button class="btn btn-primary" type="submit">Submit</button>
+  </form>
+  <p class="flag-feedback" data-flag-feedback role="status" aria-live="polite"></p>
+</section>
+{%- endif -%}

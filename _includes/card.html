@@ -1,0 +1,38 @@
+{%- comment -%}
+  Generic collection card.
+  Usage: {% include card.html item=doc filter_key="writeup" %}
+  Reads from the item's front matter:
+    caseId, title, summary, meta, tools, link (external), linkText, type
+{%- endcomment -%}
+{%- assign item = include.item -%}
+{%- if item.link -%}
+  {%- assign href = item.link -%}{%- assign external = true -%}
+{%- else -%}
+  {%- assign href = item.url | relative_url -%}{%- assign external = false -%}
+{%- endif -%}
+{%- case item.collection -%}
+  {%- when "challenges" -%}{%- assign cta = item.linkText | default: "Play challenge" -%}
+  {%- when "writeups" -%}{%- assign cta = item.linkText | default: "Read" -%}
+  {%- else -%}{%- assign cta = item.linkText | default: "View case" -%}
+{%- endcase -%}
+<article class="card" data-filter-key="{{ include.filter_key }}">
+  <div class="card-top">
+    <span class="card-id">{{ item.caseId }}</span>
+    {%- if item.collection == "writeups" and item.type -%}
+      <span class="badge">{{ item.type }}</span>
+    {%- endif -%}
+  </div>
+  <h3 class="card-title">
+    <a class="card-link" href="{{ href }}"{% if external %} target="_blank" rel="noopener"{% endif %}>{{ item.title }}</a>
+  </h3>
+  {%- if item.summary -%}<p class="card-text">{{ item.summary }}</p>{%- endif -%}
+  {%- if item.meta -%}<p class="card-meta">{{ item.meta }}</p>{%- endif -%}
+  <div class="card-bottom">
+    {%- if item.tools -%}
+      <ul class="chips">
+        {%- for tool in item.tools -%}<li>{{ tool }}</li>{%- endfor -%}
+      </ul>
+    {%- endif -%}
+    <span class="card-cta" aria-hidden="true">{{ cta }} <span class="arrow">{% if external %}↗{% else %}→{% endif %}</span></span>
+  </div>
+</article>

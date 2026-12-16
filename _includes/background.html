@@ -1,0 +1,16 @@
+{%- comment -%}
+  Decorative background. Turn it off with `background_effects: false`
+  in _data/profile.yml. Styles: "Background effects" in assets/css/site.css.
+{%- endcomment -%}
+{%- unless site.data.profile.background_effects == false -%}
+<div class="bg-fx" aria-hidden="true">
+  <div class="bg-orb bg-orb--a"></div>
+  <div class="bg-orb bg-orb--b"></div>
+  <div class="bg-orb bg-orb--c"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-spot" data-bg-spot></div>
+  <div class="bg-scan"></div>
+  <div class="bg-vignette"></div>
+  <div class="bg-noise"></div>
+</div>
+{%- endunless -%}

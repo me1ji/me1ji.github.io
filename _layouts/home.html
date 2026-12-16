@@ -1,0 +1,134 @@
+---
+layout: default
+---
+{%- comment -%} Homepage. All text comes from _data/profile.yml. {%- endcomment -%}
+{%- assign p = site.data.profile -%}
+
+<section class="hero container">
+  <p class="status-pill"><span class="pulse" aria-hidden="true"></span>{{ p.status }}</p>
+  <h1 class="hero-title">{{ p.headline }}</h1>
+  <p class="hero-lead">{{ p.tagline }}</p>
+  {%- if p.availability -%}<p class="hero-availability"><span class="logo-dot" aria-hidden="true"></span>{{ p.availability }}</p>{%- endif -%}
+  <ul class="chips chips-lg" aria-label="Focus areas">
+    {%- for tag in p.tags -%}<li>{{ tag }}</li>{%- endfor -%}
+  </ul>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ '/projects/' | relative_url }}">View projects <span aria-hidden="true">→</span></a>
+    <a class="btn btn-ghost" href="{{ '/contact/' | relative_url }}">Get in touch</a>
+  </div>
+
+  <dl class="stats">
+    <div><dt>Projects</dt><dd>{{ site.projects.size }}</dd></div>
+    <div><dt>Challenges</dt><dd>{{ site.challenges.size }}</dd></div>
+    <div><dt>Writeups</dt><dd>{{ site.writeups.size }}</dd></div>
+    <div><dt>Certificates</dt><dd>{{ site.certificates.size }}</dd></div>
+  </dl>
+
+  {%- if p.highlights -%}
+  <div class="highlights" aria-label="Highlights">
+    <p class="highlights-label">Highlights</p>
+    <ul class="highlights-list">
+      {%- for h in p.highlights -%}
+        <li class="highlight">
+          <a class="card-link" href="{{ h.url | relative_url }}">
+            <span class="highlight-value">{{ h.value }}</span>
+            <span class="highlight-label">{{ h.label }}</span>
+          </a>
+          {%- if h.detail -%}<span class="highlight-detail">{{ h.detail }}</span>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+  {%- endif -%}
+</section>
+
+<section class="section container" id="about">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <h2>About me</h2>
+  </div>
+  <div class="about">
+    <div class="about-text">
+      {%- for para in p.about -%}<p>{{ para }}</p>{%- endfor -%}
+    </div>
+
+    <div class="terminal" role="group" aria-label="Profile">
+      <div class="terminal-bar">
+        <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="terminal-name">profile.sh</span>
+      </div>
+      <div class="terminal-body">
+        <p class="terminal-cmd"><span class="prompt">$</span> whoami --verbose</p>
+        <dl class="kv">
+          <div><dt>subject</dt><dd>{{ p.name }}</dd></div>
+          <div><dt>alias</dt><dd>{{ p.alias }}</dd></div>
+          <div><dt>team</dt><dd>{{ p.team }}{% if p.role %} · {{ p.role }}{% endif %}</dd></div>
+          <div><dt>focus</dt><dd>{{ p.focus }}</dd></div>
+          <div><dt>status</dt><dd class="ok">{{ p.status }}</dd></div>
+        </dl>
+        <span class="cursor" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- if p.platforms -%}
+<section class="section container" id="platforms">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <h2>Platforms</h2>
+  </div>
+  <div class="platforms">
+    {%- for pf in p.platforms -%}
+      <article class="platform{% if pf.badge_script %} platform--badge{% endif %}">
+        <div class="card-top">
+          <span class="card-id">{{ pf.name }}</span>
+          {%- if pf.badge_script -%}<span class="badge">Live</span>{%- endif -%}
+        </div>
+        {%- if pf.text -%}<p class="card-text">{{ pf.text }}</p>{%- endif -%}
+        {%- if pf.badge_script -%}
+          <div class="platform-embed"><script src="{{ pf.badge_script }}"></script></div>
+        {%- endif -%}
+        {%- if pf.url -%}
+          <a class="btn btn-ghost platform-link" href="{{ pf.url }}" target="_blank" rel="noopener">View {{ pf.name }} profile <span aria-hidden="true">↗</span></a>
+        {%- endif -%}
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+
+<section class="section container" id="start">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <h2>Where to start</h2>
+  </div>
+  <div class="start-grid">
+    {%- for card in p.start -%}
+      <article class="start-card">
+        <div class="card-top">
+          <span class="card-id">{{ forloop.index | prepend: "0" | slice: -2, 2 }} · {{ card.label }}</span>
+          {%- if card.collection -%}<span class="badge">{{ site[card.collection].size }}</span>{%- endif -%}
+        </div>
+        <h3 class="card-title"><a class="card-link" href="{{ card.url | relative_url }}">{{ card.title }}</a></h3>
+        <p class="card-text">{{ card.text }}</p>
+        <span class="start-arrow" aria-hidden="true">→</span>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{%- assign latest_project = site.projects | sort: "date" | last -%}
+{%- assign latest_writeup = site.writeups | sort: "date" | last -%}
+{%- assign latest_cert = site.certificates | sort: "date" | last -%}
+<section class="section container" id="latest">
+  <div class="section-head">
+    <span class="section-num">04</span>
+    <h2>Latest</h2>
+  </div>
+  <div class="grid">
+    {%- if latest_project -%}{% include card.html item=latest_project %}{%- endif -%}
+    {%- if latest_writeup -%}{% include card.html item=latest_writeup %}{%- endif -%}
+    {%- if latest_cert -%}{% include card.html item=latest_cert %}{%- endif -%}
+  </div>
+</section>
