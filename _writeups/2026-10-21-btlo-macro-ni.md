@@ -30,31 +30,31 @@ Link: <https://blueteamlabs.online/home/investigation/macro-ni-d1f3cb6483>
 
 5. Can you decrypt this layer of obfuscation and find the C2 IP? *(3 points)*
 
-![image](https://cdn-images-1.medium.com/max/800/0*nb2Zl_uZd2eA31G9.png)
+![image](/assets/images/writeups/2026-10-21-btlo-macro-ni/01.png)
 
 ## Walkthrough:
 
-![image](https://cdn-images-1.medium.com/max/800/1*cxeRJ4OExqoBQy83F1MFxg.png)
+![image](/assets/images/writeups/2026-10-21-btlo-macro-ni/02.png)
 
 We are given a file named Macroni.docm to investigate. I tried upload the file to cyberchef which gave me nothing so then I used **olevba** which is a python script that parses Microsoft Office and OpenXML files, extract VBA macro source code, and detect malicious indicators.
 
 if you try and run it with just olevba Macroni.docm it will give you a path error for the tool as seen below
 
-![image](https://cdn-images-1.medium.com/max/800/1*26FVwVYtLJl0abItHJhQBQ.png)
+![image](/assets/images/writeups/2026-10-21-btlo-macro-ni/03.png)
 
 So to use it: /usr/local/bin/olevba Maroni.docm
 
-![image](https://cdn-images-1.medium.com/max/800/1*ya2DQakG6pCtvfdxiX6RpA.png)
+![image](/assets/images/writeups/2026-10-21-btlo-macro-ni/04.png)
 
-![image](https://cdn-images-1.medium.com/max/800/1*eaqet0OsCGgsragNoEBkkg.png)
+![image](/assets/images/writeups/2026-10-21-btlo-macro-ni/05.png)
 
 It looks like that its encoded in **Base64** so we have our answer for the first question. We can use CyberChef to decode the powershell command
 
-![image](https://cdn-images-1.medium.com/max/800/1*quHWTrcQX27KtyOSvvaNOw.png)
+![image](/assets/images/writeups/2026-10-21-btlo-macro-ni/06.png)
 
 We can see that it converts it from Base64 to H4sIAAAA so lets have a search
 
-![image](https://cdn-images-1.medium.com/max/800/1*3CP_5PJE1dDqZ0l_KMonOQ.png)
+![image](/assets/images/writeups/2026-10-21-btlo-macro-ni/07.png)
 
 So the second layer of encryption is **Gzip**
 
@@ -62,19 +62,19 @@ So the second layer of encryption is **Gzip**
 $.s.=.N.e.w.-.O.b.j.e.c.t. .I.O...M.e.m.o.r.y.S.t.r.e.a.m.(.,.[.C.o.n.v.e.r.t.].:.:.F.r.o.m.B.a.s.e.6.4.S.t.r.i.n.g.(.".H.4.s.I.A.A.A.A.A.A.A.A.A.K.1.X.b.X.O.i.y.h.L.+.H.H.8.F.H.1.K.l.l.s.a.g.q.I.l.7.a.6.s.O.K.C.g.q.+.I.J.v.M.S.e.V.G.m.B.Q.l.H.c.G.k.J.z.d./.3.4.a.1.J.z.s.3.e.y.9.W.3.W.v.V.Z.T.D.T.H.d.P.9.9.P.P.9.D.Q.K.J.n.c.K.C.U.y.N.S.K.6.O.q.b.s.V.D.k.L.T.d.a.h.G.o.X.D.b.c.0.V.C.f.a.X.+.K.B.a.M.y.N.F.I.N.p.0.N.X.n.e.Y.v.H.q.B.q.7.0.i.X.Q.9.w.G.F.J./.F.W.6.m.K.E.A.2.V.b.q.N.U.f.B.q.u.3.p.k
 ```
 
-![image](https://cdn-images-1.medium.com/max/800/1*asH90kK_jPvMzJuA2Z9G3A.png)
+![image](/assets/images/writeups/2026-10-21-btlo-macro-ni/08.png)
 
 We can use the Decode text and select UTF-16 to clean the command then use Gunzip to decompress it
 
-![image](https://cdn-images-1.medium.com/max/800/1*WhLlOMwZPjM_B4Cv9UXwMQ.png)
+![image](/assets/images/writeups/2026-10-21-btlo-macro-ni/09.png)
 
 Look at the **var_code** (which is our answer for №3 btw) it is encrypted from Base64 to xor luckily they left the key which is **35 (**answer for №4**)**
 
-![image](https://cdn-images-1.medium.com/max/800/1*HigvsTkMqhMFU6MOQ7M1Nw.png)
+![image](/assets/images/writeups/2026-10-21-btlo-macro-ni/10.png)
 
 Copy the encrypted string again and decode it using the found xor key **35**
 
-![image](https://cdn-images-1.medium.com/max/800/1*4A0n8kYP4YxkqCFHIBHaoA.png)
+![image](/assets/images/writeups/2026-10-21-btlo-macro-ni/11.png)
 
 After that we can see the C2 ip: **176.103.56.89**
 

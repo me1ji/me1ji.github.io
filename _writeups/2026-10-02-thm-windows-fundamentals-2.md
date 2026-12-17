@@ -14,7 +14,7 @@ In part 2 of the Windows Fundamentals module: System Configuration, UAC settings
 
 > My notes from the room. I've left out the answers, since TryHackMe asks people not to publish them. Most can be found by opening the tool the task describes.
 
-![image](https://cdn-images-1.medium.com/max/800/0*v8BdA8xBhyo-0kuM.png)
+![image](/assets/images/writeups/2026-10-02-thm-windows-fundamentals-2/01.jpg)
 
 ## System Configuration: `msconfig`
 

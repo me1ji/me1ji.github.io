@@ -14,17 +14,17 @@ In part 3 of the Windows Fundamentals module: the built-in Microsoft tools that 
 
 > My notes from the room. I've left out the answers, since TryHackMe asks people not to publish them.
 
-![image](https://cdn-images-1.medium.com/max/800/0*nX8F222UVBAoPggb.png)
+![image](/assets/images/writeups/2026-10-02-thm-windows-fundamentals-3/01.jpg)
 
 ## Windows Update
 
 Microsoft's channel for security patches, feature updates and Defender definition updates. Regular patches ship on the **second Tuesday of each month (Patch Tuesday)**. Critical fixes can be pushed out-of-band at any time. *Update history* shows what was installed and when.
 
-![image](https://cdn-images-1.medium.com/max/800/1*cSy-JEmfIVBcPklVxzOC1A.png)
+![image](/assets/images/writeups/2026-10-02-thm-windows-fundamentals-3/02.png)
 
 ## Windows Security
 
-![The room's VM runs Windows Server 2019, so it looks a little different from Windows 10/11 Home or Pro.](https://cdn-images-1.medium.com/max/800/1*D55wp1scWZYIlmXpzUIxXw.png)
+![The room's VM runs Windows Server 2019, so it looks a little different from Windows 10/11 Home or Pro.](/assets/images/writeups/2026-10-02-thm-windows-fundamentals-3/03.png)
 *The room's VM runs Windows Server 2019, so it looks a little different from Windows 10/11 Home or Pro.*
 
 Status colours: **green** = protected, **yellow** = recommendation, **red** = needs immediate attention.
@@ -61,7 +61,7 @@ Windows Defender Firewall (`WF.msc`) controls which traffic passes through which
 - **Core isolation / Memory integrity:** stops malicious code being injected into high-security processes.
 - **Security processor / TPM (Trusted Platform Module):** a tamper-resistant crypto chip for hardware-backed security functions.
 
-![image](https://cdn-images-1.medium.com/max/800/0*OVyt144fiwzdG9DJ.png)
+![image](/assets/images/writeups/2026-10-02-thm-windows-fundamentals-3/04.png)
 
 ## BitLocker
 

@@ -10,7 +10,7 @@ type: writeup
 ---
 
 {% raw %}
-![image](https://cdn-images-1.medium.com/max/800/0*7zZ3cMDc2TgLGsiP.png)
+![image](/assets/images/writeups/2026-11-21-thm-kape-data-triage/01.png)
 
 ## The scenario
 
@@ -26,15 +26,15 @@ The questions follow an attacker's timeline, so I treated it as one investigatio
 
 **Hypothesis:** if someone used Sarah's account remotely, the Security log will show a successful logon (Event ID **4624**) with **Logon Type 10** (RemoteInteractive / RDP) outside her working hours.
 
-![image](https://cdn-images-1.medium.com/max/800/1*TMzOEr6skaBK9hVylp-FzA.png)
+![image](/assets/images/writeups/2026-11-21-thm-kape-data-triage/02.png)
 
 First I confirmed her exact account name in the logs: `s.walker`, on host `OPENDOOR-WKS03`.
 
-![image](https://cdn-images-1.medium.com/max/800/1*FW4om9XlWKKzMq9btYHoqw.png)
+![image](/assets/images/writeups/2026-11-21-thm-kape-data-triage/03.png)
 
 In Timeline Explorer I filtered the parsed event logs for **4624 + s.walker**, then sorted by time.
 
-![image](https://cdn-images-1.medium.com/max/800/1*NdhpG3XbEDsEro6ULdChMQ.png)
+![image](/assets/images/writeups/2026-11-21-thm-kape-data-triage/04.png)
 
 One logon stands out: late in the evening, hours after she'd normally have left. Two 4624 events appear a few seconds apart. The one with **Logon Type 10** is the RDP session, so that's the timestamp that matters.
 
@@ -42,11 +42,11 @@ One logon stands out: late in the evening, hours after she'd normally have left.
 
 **Hypothesis:** an attacker's first move after logging in is usually running a tool. **Prefetch** (`C:\Windows\Prefetch\*.pf`) proves a program ran, and records its run count and first/last run times.
 
-![image](https://cdn-images-1.medium.com/max/800/1*uYy80xyBYsebyEE7u2aEZA.png)
+![image](/assets/images/writeups/2026-11-21-thm-kape-data-triage/05.png)
 
 Sorting the Prefetch output by *first run* time and lining it up with the RDP logon left one executable that first appeared minutes after the logon. It had a name built to look like a routine maintenance tool.
 
-![image](https://cdn-images-1.medium.com/max/800/1*KLQZz-CfENFWHTm3WfuL3A.png)
+![image](/assets/images/writeups/2026-11-21-thm-kape-data-triage/06.png)
 
 A "never seen before" binary running right after an unusual logon is the strongest lead in the whole case.
 
@@ -56,25 +56,25 @@ The question says the executable persisted under **two names and locations**. Re
 
 **Amcache** (`Amcache.hve`) records the full path and SHA-1 of executables. Filtering it for the suspicious name, then pivoting on its SHA-1, showed the same hash under a second, different path.
 
-![image](https://cdn-images-1.medium.com/max/800/1*x-iTMsjUU-gUyks2O0T8lg.png)
+![image](/assets/images/writeups/2026-11-21-thm-kape-data-triage/07.png)
 
 ## 4–5. Persistence #1: a scheduled task
 
 The parsed scheduled-task output had a task whose name imitated a Windows maintenance job. Its **action** pointed at a copy of the binary from step 2, hidden in a folder under `C:\ProgramData`.
 
-![image](https://cdn-images-1.medium.com/max/800/1*SieVfxrrZBBEo2aX7YZ-8Q.png)
+![image](/assets/images/writeups/2026-11-21-thm-kape-data-triage/08.png)
 
-![image](https://cdn-images-1.medium.com/max/800/1*az9vnQACqnYUp6y_NO2ifA.png)
+![image](/assets/images/writeups/2026-11-21-thm-kape-data-triage/09.png)
 
-![image](https://cdn-images-1.medium.com/max/800/1*x4DTlbR6-hrCDo9rmEkkWw.png)
+![image](/assets/images/writeups/2026-11-21-thm-kape-data-triage/10.png)
 
 ## 6. Persistence #2: a registry Run key
 
 The second mechanism sat in the registry. The parsed Run/RunOnce keys showed an autostart entry pointing at the *other* copy, the one found through the SHA-1 pivot in step 3, again under `C:\ProgramData`.
 
-![image](https://cdn-images-1.medium.com/max/800/1*joqy1Pked953AyL_5oQH7Q.png)
+![image](/assets/images/writeups/2026-11-21-thm-kape-data-triage/11.png)
 
-![image](https://cdn-images-1.medium.com/max/800/1*ieItlBtZo6jIelA9IxhFpg.png)
+![image](/assets/images/writeups/2026-11-21-thm-kape-data-triage/12.png)
 
 Two persistence methods using two copies of one binary means removing only one wouldn't have evicted the attacker.
 

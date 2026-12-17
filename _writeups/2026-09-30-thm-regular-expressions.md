@@ -10,7 +10,7 @@ type: walkthrough
 ---
 
 {% raw %}
-![image](https://cdn-images-1.medium.com/max/800/0*VOZ5GOrXhGCccODZ.jpeg)
+![image](/assets/images/writeups/2026-09-30-thm-regular-expressions/01.jpg)
 
 > My notes from the room, with my own examples. I've left out the answers, since TryHackMe asks people not to publish them.
 

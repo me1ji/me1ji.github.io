@@ -14,7 +14,7 @@ In part 1 of the Windows Fundamentals module: the desktop, the NTFS file system,
 
 > My notes from the room. I've left out the answers, since TryHackMe asks people not to publish them.
 
-![image](https://cdn-images-1.medium.com/max/800/0*ocTFg2TSK_A0jYTR.png)
+![image](/assets/images/writeups/2026-10-01-thm-windows-fundamentals-1/01.jpg)
 
 ## The file system: NTFS
 
@@ -25,7 +25,7 @@ In part 1 of the Windows Fundamentals module: the desktop, the NTFS file system,
 - compression
 - encryption with **EFS** ([Encrypting File System](https://docs.microsoft.com/en-us/windows/win32/fileio/file-encryption))
 
-![NTFS permissions and how each applies to files and folders. Credit: Microsoft](https://cdn-images-1.medium.com/max/800/0*Udkzm7HzBFpgKynZ.png)
+![NTFS permissions and how each applies to files and folders. Credit: Microsoft](/assets/images/writeups/2026-10-01-thm-windows-fundamentals-1/02.png)
 *NTFS permissions and how each applies to files and folders. Credit: Microsoft*
 
 To view permissions: right-click → **Properties** → **Security** tab → select a user or group.
