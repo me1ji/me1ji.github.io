@@ -317,6 +317,4 @@ in the repo's **Actions** tab.
 
 ## Do not delete
 
-- **`_p2Tr4ve1` in the About text** in `_data/profile.yml`. It's a fragment of the **Head Hunt**
-  challenge flag. Removing it breaks the challenge.
 - `assets/images/challenges/`: the challenge files players download.
